@@ -1,0 +1,19 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    border-radius: 15px;
+}
+
+.bg-image{
+    background-image: url('../img/banner.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+}
