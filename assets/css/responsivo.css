@@ -1,0 +1,10 @@
+@media (max-width: 426px) {
+    .card-3 img{
+        width: 190px;
+        margin: auto;
+        border-radius: 0;
+    }
+    form{
+        width: 90%;
+    }
+}
