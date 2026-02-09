@@ -50,31 +50,40 @@
                         <div class="col-12 d-flex justify-content-around">
                             <div class="row">
                                 <div class="col-sm-4 d-flex justify-content-center mt-4">
-                                    <div class="card shadow" style="width: 18rem;">
-                                        <img class="card-img-top h-50" src="assets/img/igorPisita.png" alt="Card image cap">
+                                    <div class="card shadow calopsita" style="width: 18rem;" data-bs-toggle="modal"
+                                        data-bs-target="#modalCalopsita" data-id="calopsita1">
+                                        <img class="card-img-top h-50" src="assets/img/igorPisita.png"
+                                            alt="Card image cap">
                                         <div class="card-body">
                                             <h5 class="card-title">Igor Pisita</h5>
-                                            <p class="card-text">Ninguém mandou salvar as imagens na minha pasta, agora viraram calopsitas</p>
+                                            <p class="card-text">Ninguém mandou salvar as imagens na minha pasta, agora
+                                                viraram calopsitas</p>
                                             <p class="bg-success text-white p-2 rounded">Adoção</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-4 d-flex justify-content-center mt-4">
-                                    <div class="card shadow" style="width: 18rem;">
-                                        <img class="card-img-top h-50" src="assets/img/laisPisita.png" alt="Card image cap">
+                                    <div class="card shadow calopsita" style="width: 18rem;" data-bs-toggle="modal"
+                                        data-bs-target="#modalCalopsita" data-id="calopsita2">
+                                        <img class="card-img-top h-50" src="assets/img/laisPisita.png"
+                                            alt="Card image cap">
                                         <div class="card-body">
                                             <h5 class="card-title">Lais Pistia</h5>
-                                            <p class="card-text">Ninguém mandou salvar as imagens na minha pasta, agora viraram calopsitas</p>
+                                            <p class="card-text">Ninguém mandou salvar as imagens na minha pasta, agora
+                                                viraram calopsitas</p>
                                             <p class="bg-success text-white p-2 rounded">Adoção</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-4 d-flex justify-content-center mt-4">
-                                    <div class="card card-3 shadow" style="width: 18rem;">
-                                        <img class="card-img-top h-50" src="assets/img/johnJohnPisita.png" alt="Card image cap">
+                                    <div class="card card-3 shadow calopsita" style="width: 18rem;" data-bs-toggle="modal"
+                                        data-bs-target="#modalCalopsita" data-id="calopsita3">
+                                        <img class="card-img-top h-50" src="assets/img/johnJohnPisita.png"
+                                            alt="Card image cap">
                                         <div class="card-body">
                                             <h5 class="card-title">JohnJohn Pisita</h5>
-                                            <p class="card-text">Ninguém mandou salvar as imagens na minha pasta, agora viraram calopsitas</p>
+                                            <p class="card-text">Ninguém mandou salvar as imagens na minha pasta, agora
+                                                viraram calopsitas</p>
                                             <p class="bg-success text-white p-2 rounded">Adoção</p>
                                         </div>
                                     </div>
@@ -86,6 +95,49 @@
             </div>
 
         </div>
+
+        <!-- Modal da Calopsita -->
+        <div class="modal fade" id="modalCalopsita" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="nomeCalopsita">Nome da Calopsita</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>PV</span>
+                                <strong id="pv">100</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Energia</span>
+                                <strong id="energia">50</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Ataque</span>
+                                <strong id="ataque">20</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Defesa</span>
+                                <strong id="defesa">15</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Fechar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
         <div class="container bg-white pt-2">
             <div class="row">
                 <div class="col-12 text-center">
@@ -103,7 +155,8 @@
                         </div>
                         <div class="mb-3">
                             <label for="mensagem" class="form-label">Mensagem</label>
-                            <textarea class="form-control" id="mensagem" rows="3" placeholder="Digite sua mensagem"></textarea>
+                            <textarea class="form-control" id="mensagem" rows="3"
+                                placeholder="Digite sua mensagem"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Enviar</button>
                     </form>
@@ -131,6 +184,32 @@
                 calopsita.src = 'assets/img/logo.png';
                 clique = 0;
             }
+        });
+
+        let calopsitas = document.querySelectorAll('.calopsita');
+        calopsitas.forEach(function (calopsita) {
+            calopsita.addEventListener('click', function () {
+                let id = this.getAttribute('data-id');
+                if (id === 'calopsita1') {
+                    document.getElementById('nomeCalopsita').innerText = 'Igor Pisita';
+                    document.getElementById('pv').innerText = 120;
+                    document.getElementById('energia').innerText = 80;
+                    document.getElementById('ataque').innerText = 30;
+                    document.getElementById('defesa').innerText = 25;
+                } else if (id === 'calopsita2') {
+                    document.getElementById('nomeCalopsita').innerText = 'Lais Pistia';
+                    document.getElementById('pv').innerText = 100;
+                    document.getElementById('energia').innerText = 70;
+                    document.getElementById('ataque').innerText = 25;
+                    document.getElementById('defesa').innerText = 20;
+                } else if (id === 'calopsita3') {
+                    document.getElementById('nomeCalopsita').innerText = 'JohnJohn Pisita';
+                    document.getElementById('pv').innerText = 110;
+                    document.getElementById('energia').innerText = 75;
+                    document.getElementById('ataque').innerText = 28;
+                    document.getElementById('defesa').innerText = 22;
+                }
+            });
         });
     </script>
 </body>
